@@ -16,7 +16,7 @@ from funcs import readConfig, readLC, plotFLC
 if len(sys.argv)>1:
     config_name = sys.argv[1]
 else:
-    config_name = '../configs/configs_search_V7F5/searchOI.json'
+    config_name = '../configs/configs_prev/searchOI.json'
 #############################################################
 # Preparation
 #############################################################
@@ -136,9 +136,12 @@ if run:
         print(g_inx, end=', ')
         SLC = readLC(dir_SLC, g_inx, field, ver_LC)
         pers, st_is = S.loc[S.g_inx==g_inx, ['per', 'i_st']].T.values
-        Fs = []
-        for st_i in st_is:
-            Fs.append(SLC[f'f{int(st_i)}'].values)
+        if ver_LC=='V7':
+            Fs = []
+            for st_i in st_is:
+                Fs.append(SLC[f'f{int(st_i)}'].values)
+        else:
+            Fs = [SLC['f'].values]
         pers_u = np.unique(pers)
         t = SLC['t'].values
         if check:

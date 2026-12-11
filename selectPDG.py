@@ -16,7 +16,7 @@ from funcs import readConfig, getGInxLC, get_peaks
 if len(sys.argv)>1:
     config_name = sys.argv[1]
 else:
-    config_name = '../configs/configs_search_V7F5/selectPDG.json'
+    config_name = '../configs/configs_prev/selectPDG.json'
 #############################################################
 # Preparation
 #############################################################

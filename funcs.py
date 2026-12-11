@@ -55,21 +55,20 @@ def pGrid(P_ranges):
     return P
 
 def readLC(dir_LC, g_inx, field, ver_LC):
-    if field=='F1':
-        if ver_LC=='V6':
-            file = dir_LC + 'SLC_' + str(g_inx) + '.csv' 
-            if os.path.isfile(file):
-                LC = pd.read_csv(file)
-                if 'med_S' in LC.columns:
-                    LC = LC[['JD', 'med_S']]
-                else:
-                    cols = LC.columns[1:]
-                    col = cols[LC[cols].isna().sum(axis=0).argmin()]
-                    LC = LC[['JD', col]]
-                LC['t'] = (LC.JD - LC.JD.min()) * 24
-                LC.columns = ['JD', 'f', 't']
-                LC = LC.dropna(subset=['f'])
-                return LC
+    if ver_LC=='V6':
+        file = dir_LC + 'SLC_' + str(g_inx) + '.csv' 
+        if os.path.isfile(file):
+            LC = pd.read_csv(file)
+            if 'med_S' in LC.columns:
+                LC = LC[['JD', 'med_S']]
+            else:
+                cols = LC.columns[1:]
+                col = cols[LC[cols].isna().sum(axis=0).argmin()]
+                LC = LC[['JD', col]]
+            LC['t'] = (LC.JD - LC.JD.min()) * 24
+            LC.columns = ['JD', 'f', 't']
+            LC = LC.dropna(subset=['f'])
+            return LC
     if field=='F5':
         if ver_LC=='V7':
             file = dir_LC + 'SLC_' + str(g_inx) + '.csv' 

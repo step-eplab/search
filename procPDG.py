@@ -12,10 +12,10 @@ import numpy as np
 
 from funcs import readConfig, getGInxLC, readRes, fit_bin, clearP, dropna
 
-def procPDG(g_inx, dir_BLS, dir_BLS_cor, Per, u_per, cor, stat=1):
+def procPDG(g_inx, dir_BLS, dir_BLS_cor, Per, u_per, cor, stat=0):
     try:
         if stat==0:
-            RES = [readRes(g_inx, dir_BLS, stat)]
+            RES = readRes(g_inx, dir_BLS, stat)
         else:
             RES = readRes(g_inx, dir_BLS, stat)
     except:
@@ -39,7 +39,7 @@ def procPDG(g_inx, dir_BLS, dir_BLS_cor, Per, u_per, cor, stat=1):
 if len(sys.argv)>1:
     config_name = sys.argv[1]
 else:
-    config_name = '../configs/configs_search_V7F5/procPDG.json'
+    config_name = '../configs/configs_prev/procPDG.json'
 #############################################################
 # Preparation
 #############################################################
